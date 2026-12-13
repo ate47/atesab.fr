@@ -149,11 +149,13 @@
   "spoken_languages": [
     {
       "name": "Français",
-      "level": "langue maternelle"
+      "level": "langue maternelle",
+      "code": "fr"
     },
     {
       "name": "Anglais",
-      "level": "parlé et écrit, TOEIC : 865 (20/01/2022)"
+      "level": "parlé et écrit, TOEIC : 865 (20/01/2022)",
+      "code": "en"
     }
   ],
   "research": {

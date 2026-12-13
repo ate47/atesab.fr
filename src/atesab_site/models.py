@@ -90,6 +90,9 @@ class SiteData(_Strict):
     repo_url: str
     name: str
     email: str
+    location: str | None = None  # shown on the home page
+    location_url: str | None = None  # makes the location a link (OpenStreetMap)
+    photo: str | None = None  # path of a file of static/, e.g. /images/profile.webp
     links: list[LinkData] = []
 
 
@@ -159,6 +162,7 @@ class SkillText(_Strict):
 class SpokenLanguage(_Strict):
     name: str
     level: str
+    code: str | None = None  # language code of the flag (fr, en), if any
 
 
 class ResearchText(_Strict):

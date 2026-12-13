@@ -2,8 +2,16 @@
 {% from "_icons.html.j2" import icon %}
 {% block content %}
 <h1>{{ tr.headline }}</h1>
-<section>
-  <p class="lead">{{ tr.summary | md }}</p>
+<section class="intro">
+  {% if data.site.photo %}
+  <img class="avatar" src="{{ data.site.photo }}" alt="" width="320" height="320">
+  {% endif %}
+  <div>
+    <p class="lead">{{ tr.summary | md }}</p>
+    {% if data.site.location %}
+    <p class="place">{{ icon("pin") }}{% if data.site.location_url %}<a href="{{ data.site.location_url }}" rel="noopener">{{ data.site.location }}</a>{% else %}{{ data.site.location }}{% endif %}</p>
+    {% endif %}
+  </div>
 </section>
 <section>
   <h2>{{ tr.ui.contact }}</h2>

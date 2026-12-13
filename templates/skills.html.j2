@@ -1,5 +1,5 @@
 {% extends "base.html.j2" %}
-{% from "_icons.html.j2" import icon %}
+{% from "_icons.html.j2" import icon, flag %}
 {% block content %}
 <h1>{{ tr.ui.skills }}</h1>
 <section>
@@ -15,7 +15,7 @@
   <h2>{{ tr.ui.languages }}</h2>
   <ul class="inline">
     {% for s in tr.spoken_languages %}
-    <li>{{ s.name }} <span class="meta">({{ s.level }})</span></li>
+    <li>{% if s.code %}{{ flag(s.code, "spoken") }}{% endif %}{{ s.name }} <span class="meta">({{ s.level }})</span></li>
     {% endfor %}
   </ul>
 </section>

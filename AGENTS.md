@@ -38,12 +38,13 @@ uv run ty check
 
 ## Style
 
-Light theme only (white page, dark green accent), flat full-width layout without cards (timeline rows for experience and education, year rows for papers, tiles for projects), plain hand-written CSS in `static/style.css`, no JS
+Light theme only (white page, dark green accent), flat full-width layout without cards (timeline rows for experience and education, year rows for papers, one row per project with its picture on the left), plain hand-written CSS in `static/style.css`, no JS
 and no external font or CDN (the `.htaccess` CSP only allows same-origin resources). The print stylesheet hides
 the menu and images.
 
 **Project pictures:** drop `static/images/projects/<project id>.(webp|png|jpg|jpeg|svg)`; it is picked up by file
-name. Projects without one use `static/images/project-default.svg`. The build fails on an image that matches no
+name. Projects without one use `static/images/project-default.svg`. Existing pictures are 640x360 WebP
+(16:9): screenshots cropped to 16:9, icons and memes centred on a white canvas. The build fails on an image that matches no
 project id or on two images for the same id.
 
 **Icons and flags:** inline SVG in `templates/_icons.html.j2` (no external file, the CSP only allows same-origin
@@ -51,6 +52,12 @@ resources). `icon(name)` is used for the contact links (keyed by the link `id` o
 (keyed by page) and the skill groups (keyed by skill `id`). An unknown name gets a plain dot (an "external link"
 icon for contact links); add it to the macro. `flag(code)` draws the flag of a language code (`fr`, `en`) in the
 language switcher, and nothing for a language without one.
+
+## Home page
+
+`content/site.json` has an optional `location` (shown under the summary with a pin, linked to `location_url`, an OpenStreetMap page) and an optional `photo`
+(a file of `static/`, `/images/profile.webp`, a copy of the GitHub avatar: it is a static copy on purpose, the
+CSP forbids third-party images and hotlinking would leak visitors' IPs). The build fails if `photo` is missing.
 
 ## Favicon
 

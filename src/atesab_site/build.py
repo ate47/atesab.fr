@@ -209,12 +209,15 @@ def find_project_images(content: Content, root: Path) -> tuple[dict[str, str], l
     return {i: images.get(i, DEFAULT_PROJECT_IMAGE) for i in ids}, errors
 
 
-def check_content(content: Content) -> list[str]:
+def check_content(content: Content, root: Path) -> list[str]:
     errors = [
         "research.json: a paper cannot use the reserved id 'thesis'"
         for p in content.research.papers
         if p.id == "thesis"
     ]
+    photo = content.site.photo
+    if photo and not (root / "static" / photo.lstrip("/")).is_file():
+        errors.append(f"site.json: photo '{photo}' not found in static/")
     link_ids = {x.id for x in content.site.links}
     errors += [
         f"research.json: profile link '{i}' is not in site.json"
@@ -234,7 +237,7 @@ def build(root: Path, out: Path, *, dev: bool = False) -> list[str]:
     if default not in translations:
         raise BuildError(f"default language '{default}' has no translation file")
 
-    errors = check_content(content)
+    errors = check_content(content, root)
     paper_files, file_errors = find_paper_files(content, root)
     errors += file_errors
     project_images, image_errors = find_project_images(content, root)

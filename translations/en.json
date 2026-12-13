@@ -149,11 +149,13 @@
   "spoken_languages": [
     {
       "name": "French",
-      "level": "native"
+      "level": "native",
+      "code": "fr"
     },
     {
       "name": "English",
-      "level": "spoken and written, TOEIC: 865 (2022-01-20)"
+      "level": "spoken and written, TOEIC: 865 (2022-01-20)",
+      "code": "en"
     }
   ],
   "research": {

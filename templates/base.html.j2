@@ -32,7 +32,7 @@
     </div>
     <nav class="lang" aria-label="{{ tr.ui.switch_language }}">
       {% for l in langs if l.code != lang.code %}
-      <a href="{{ l.url }}" hreflang="{{ l.html_lang }}" lang="{{ l.html_lang }}" data-switch="{{ l.code }}">{{ flag(l.code) }}{{ l.name }}</a>
+      <a href="{{ l.url }}" hreflang="{{ l.html_lang }}" lang="{{ l.html_lang }}" data-switch="{{ l.code }}">{{ flag(l.code, "switch") }}{{ l.name }}</a>
       {% endfor %}
     </nav>
   </header>

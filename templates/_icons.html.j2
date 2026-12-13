@@ -1,7 +1,7 @@
 {# Inline stroke icons (24x24, Feather style) and flags. #}
 {# icon(name): link ids (email, github, linkedin, scholar, orcid), menu pages (home, experience, research, #}
 {# projects, education, skills) and skill group ids (programming, web, reverse, semweb, ai, driving). #}
-{% set known_icons = ["email", "github", "linkedin", "scholar", "orcid", "external", "home", "experience", "research", "projects", "education", "skills", "programming", "web", "reverse", "semweb", "ai", "driving", "dot"] %}
+{% set known_icons = ["email", "github", "linkedin", "scholar", "orcid", "external", "home", "experience", "research", "projects", "education", "skills", "programming", "web", "reverse", "semweb", "ai", "driving", "pin", "dot"] %}
 {% macro icon(name, fallback="dot") -%}
 {%- set n = name if name in known_icons else fallback -%}
 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -41,17 +41,20 @@
   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
 {%- elif n == "driving" -%}
   <path d="M3 11l19-9-9 19-2-8z"/>
+{%- elif n == "pin" -%}
+  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
 {%- else -%}
   <circle cx="12" cy="12" r="3" fill="currentColor"/>
 {%- endif -%}
 </svg>
 {%- endmacro %}
 
-{# flag(code): the flag of a language code, nothing for an unknown one. #}
-{% macro flag(code) -%}
+{# flag(code, uid): the flag of a language code, nothing for an unknown one. uid keeps the SVG ids unique #}
+{# when the same flag appears twice on a page. #}
+{% macro flag(code, uid="a") -%}
 {%- if code == "fr" -%}
 <svg class="flag" viewBox="0 0 3 2" aria-hidden="true" focusable="false"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
 {%- elif code == "en" -%}
-<svg class="flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="flag-uk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="flag-uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#flag-uk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flag-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+<svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="flag-uk-s-{{ uid }}"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="flag-uk-t-{{ uid }}"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#flag-uk-s-{{ uid }})"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flag-uk-t-{{ uid }})" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
 {%- endif -%}
 {%- endmacro %}
