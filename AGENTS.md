@@ -1,0 +1,97 @@
+# AGENTS.md
+
+Guidance for AI agents (and humans) working on this repository: the static resume site of atesab.fr,
+in French (default) and English, generated with Python + Jinja2 and deployed over SFTP by GitHub Actions.
+
+## Rules
+
+- **Never delete, overwrite or generate files in `static/papers/`.** These are the owner's real PDFs, and the
+  owner may add new ones at any time, possibly before they are committed. For tests that need PDFs, use a
+  temporary copy of the repo.
+- Do not commit or push unless asked.
+- Content is public: do not add personal data that is not already in `content/` (e.g. no phone number).
+- Paper titles, authors and venues are English and are **never translated**.
+- Python is typed. `ruff` (format + lint) and `ty` must pass, they also run in CI.
+
+## Commands
+
+```sh
+uv sync                      # install
+uv run atesab-site           # build into dist/ (gitignored)
+uv run atesab-serve          # live preview on http://127.0.0.1:8080, rebuilds + reloads on change
+uv run ruff format . && uv run ruff check .
+uv run ty check
+```
+
+`atesab-serve` takes `--port` and `--host`. Port 8000 is often taken on the owner's machine.
+
+## Layout
+
+| Path | Role |
+| --- | --- |
+| `content/*.json` | Language-neutral data, one file per section: `site`, `experience`, `projects`, `education`, `skills`, `research`. Entries have an `id`. |
+| `translations/<code>.json` | Every user-visible string of one language, including the text of each `id`. |
+| `templates/` | `base.html.j2` (layout, menu, language switcher, footer) and one template per page. |
+| `static/` | Copied as-is to the site root: `style.css`, `lang.js`, `.htaccess`, `papers/`, favicons. |
+| `src/atesab_site/` | `models.py` (pydantic schema), `build.py` (renderer, validation), `serve.py` (dev server). |
+| `.github/workflows/` | `ci.yml` (lint, types, build), `deploy.yml` (CI then SFTP upload of `dist/`). |
+
+## Favicon
+
+`favicon.ico`, `icon-192.png` and `apple-touch-icon.png` in `static/` come from `as.jpg` (repo root, not deployed),
+cropped to the square `(1110, 70, 2710, 1670)` around the head and resized with Pillow
+(`uv run --with pillow python ...`, Pillow is not a project dependency).
+
+## Pages and languages
+
+Pages: `/` (home), `/experience/`, `/research/`, `/projects/`, `/education/`, `/skills/`. The default language
+(`default_language` in `content/site.json`) is served at the root, every other one under `/<code>/`.
+A page is generated, and shown in the menu, only if its content is not empty. The language switcher stays on the
+same page. `lang.js` optionally redirects first-time visitors to their browser language.
+
+**Add a language:** copy `translations/en.json` to `translations/<code>.json` and translate it.
+**Add an entry** (job, project, degree, skill group): add it to the matching `content/*.json` with a new `id`,
+then add its text under that `id` in **every** translation file. The build fails on a missing or orphaned id.
+
+**Projects** are grouped: `content/projects.json` is a list of groups (`id`, `projects`). A project has a
+`name` (proper noun, not translated), an optional `url` (repository, links the name), optional `links`
+(label + url, shown as buttons) and `tech` tags. Group titles are `project_groups.<id>` and descriptions are
+`projects.<id>.description` in each translation file.
+
+In translated texts, `**word**` renders as bold; nothing else is interpreted. `ui.footer` must contain `{link}`
+(replaced by the link to `site.repo_url`, labelled `ui.footer_link`).
+
+## Research
+
+`content/research.json` holds `profile_links` (ids of links of `site.json`: Google Scholar, ORCID), an optional `thesis`
+object and the `papers`, grouped by `year` on the page (newest first):
+
+```json
+{ "id": "my-paper", "title": "...", "authors": ["A. Willerval", "..."], "venue": "...", "year": "2025",
+  "links": [{ "label": "DOI", "url": "https://doi.org/..." }] }
+```
+
+Documents are found by file name in `static/papers/`, no config needed:
+
+| File | Link shown |
+| --- | --- |
+| `<id>.pdf` | PDF |
+| `<id>.presentation.pdf` | Slides / Présentation |
+| `<id>.poster.pdf` | Poster |
+| `thesis.pdf` | Link of the thesis section (needs the `thesis` object, status text is `research.thesis_note`) |
+
+The build fails on a PDF in that folder that matches no paper `id` or variant (typo guard).
+
+## Deployment
+
+`deploy.yml` runs CI, then uploads `dist/` over SFTP on every push to `main`, using the `production`
+environment of the GitHub repository with these secrets:
+
+| Secret | Value |
+| --- | --- |
+| `DEPLOY_HOST` | SFTP host name |
+| `DEPLOY_USER` / `DEPLOY_PASSWORD` | SFTP credentials |
+| `DEPLOY_REMOTE_DIR` | Web root on the server (e.g. `www`) |
+| `DEPLOY_KNOWN_HOSTS` | Output of `ssh-keyscan -t ed25519 <host>` (pins the server key) |
+
+Files removed from the repository are not deleted on the server (no `--delete`).

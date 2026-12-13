@@ -38,13 +38,16 @@ h1 { margin: 2rem 0 1rem; font-size: 1.6rem; line-height: 1.2; }
 .menu a { padding-bottom: .25rem; color: var(--fg); text-decoration: none; }
 .menu a:hover { color: var(--accent); }
 .menu a[aria-current="page"] { border-bottom: 2px solid var(--accent); font-weight: 600; }
-.papers { padding-left: 1.5rem; }
+.papers { margin: 0 0 1rem; padding: 0; list-style: none; }
+.year { margin: 1.5rem 0 .5rem; color: var(--muted); font-size: .95rem; }
+.papers .title { font-weight: 600; }
 .papers li { margin-bottom: 1rem; }
 .papers .meta { margin: 0; }
-.paper-links { display: flex; gap: 1rem; margin: .25rem 0 0; font-size: .9rem; }
+.doc-links { display: flex; gap: 1rem; margin: .25rem 0 0; font-size: .9rem; }
 .headline { margin: .25rem 0 0; color: var(--muted); font-size: 1.125rem; }
 .lang { display: flex; gap: .75rem; font-size: .9rem; }
 h2 { margin: 0; font-size: 1.1rem; }
+h3 { margin: 0; font-size: 1.05rem; }
 section > h2 {
   margin: 2.5rem 0 1rem;
   padding-bottom: .25rem;

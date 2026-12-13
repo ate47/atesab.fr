@@ -1,5 +1,8 @@
 {
-  "profile_link": "scholar",
+  "profile_links": [
+    "scholar",
+    "orcid"
+  ],
   "thesis": {
     "title": "A Database to Index and Query an RDF Graph on Commodity Hardware"
   },
@@ -13,8 +16,7 @@
         "A. Bonifati"
       ],
       "venue": "European Semantic Web Conference (ESWC), pp. 141-145",
-      "year": "2025",
-      "url": "https://scholar.google.com/citations?view_op=view_citation&user=T8-I9SsAAAAJ&citation_for_view=T8-I9SsAAAAJ:2osOgNQ5qMEC"
+      "year": "2025"
     },
     {
       "id": "hdt-generate",
@@ -25,8 +27,7 @@
         "A. Bonifati"
       ],
       "venue": "European Semantic Web Conference (ESWC), pp. 128-144",
-      "year": "2024",
-      "url": "https://scholar.google.com/citations?view_op=view_citation&user=T8-I9SsAAAAJ&citation_for_view=T8-I9SsAAAAJ:9yKSN-GCB0IC"
+      "year": "2024"
     },
     {
       "id": "qendpoint-journal",
@@ -37,8 +38,7 @@
         "A. Bonifati"
       ],
       "venue": "Semantic Web, 15(5), pp. 2069-2087",
-      "year": "2024",
-      "url": "https://scholar.google.com/citations?view_op=view_citation&user=T8-I9SsAAAAJ&citation_for_view=T8-I9SsAAAAJ:d1gkVwhDpl0C"
+      "year": "2024"
     },
     {
       "id": "qendpoint-www",
@@ -49,8 +49,7 @@
         "D. Diefenbach"
       ],
       "venue": "Companion Proceedings of the ACM Web Conference 2023, pp. 119-122",
-      "year": "2023",
-      "url": "https://scholar.google.com/citations?view_op=view_citation&user=T8-I9SsAAAAJ&citation_for_view=T8-I9SsAAAAJ:u-x6o8ySG0sC"
+      "year": "2023"
     },
     {
       "id": "qendpoint-iswc",
@@ -61,8 +60,7 @@
         "P. Maret"
       ],
       "venue": "Wikidata workshop at ISWC 2022",
-      "year": "2022",
-      "url": "https://scholar.google.com/citations?view_op=view_citation&user=T8-I9SsAAAAJ&citation_for_view=T8-I9SsAAAAJ:u5HHmVD_uO8C"
+      "year": "2022"
     }
   ]
 }

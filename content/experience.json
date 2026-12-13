@@ -2,16 +2,19 @@
   {
     "id": "backend",
     "company": "The QA Company",
+    "company_url": "https://qanswer.ai/",
     "start": "2025-11",
     "end": null,
     "tech": [
       "Java",
-      "Python"
+      "Python",
+      "OAuth"
     ]
   },
   {
     "id": "thesis",
     "company": "The QA Company",
+    "company_url": "https://qanswer.ai/",
     "start": "2022-09",
     "end": "2025-10",
     "tech": [
@@ -23,6 +26,7 @@
   {
     "id": "qa-endpoint",
     "company": "The QA Company",
+    "company_url": "https://qanswer.ai/",
     "start": "2022-02",
     "end": "2022-07",
     "tech": [
@@ -48,13 +52,16 @@
     "end": null,
     "tech": [
       "Java",
-      "LWJGL"
+      "LWJGL",
+      "GSC",
+      "C++",
+      "ANTLR4"
     ]
   },
   {
     "id": "renovation",
     "company": "Bulle de Bain",
     "start": "2015",
-    "end": "2018"
+    "end": "2022"
   }
 ]

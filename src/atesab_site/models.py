@@ -22,15 +22,28 @@ class LinkData(_Strict):
 class ExperienceData(_Strict):
     id: str
     company: str
+    company_url: str | None = None
     start: str  # YYYY-MM
     end: str | None = None  # YYYY-MM, None = ongoing
     tech: list[str] = []
 
 
+class ExtraLink(_Strict):
+    label: str  # e.g. "DOI", "CurseForge" (not translated)
+    url: str
+
+
 class ProjectData(_Strict):
     id: str
-    url: str | None = None
+    name: str  # proper noun, not translated
+    url: str | None = None  # repository, links the name
+    links: list[ExtraLink] = []
     tech: list[str] = []
+
+
+class ProjectGroupData(_Strict):
+    id: str
+    projects: list[ProjectData]
 
 
 class EducationData(_Strict):
@@ -44,11 +57,6 @@ class SkillGroupData(_Strict):
     id: str
 
 
-class PaperLink(_Strict):
-    label: str  # e.g. "DOI", "Code", "Slides" (not translated)
-    url: str
-
-
 class PaperData(_Strict):
     """Titles, venues and authors are never translated."""
 
@@ -57,8 +65,7 @@ class PaperData(_Strict):
     authors: list[str]
     venue: str
     year: str
-    url: str | None = None  # title link (e.g. Google Scholar entry); falls back to {id}.pdf
-    links: list[PaperLink] = []  # extra links shown next to the files found in static/papers/
+    links: list[ExtraLink] = []  # extra links shown next to the files found in static/papers/
     lang: str = "en"  # language of the title, for lang=""
 
 
@@ -71,7 +78,7 @@ class ThesisData(_Strict):
 
 
 class ResearchData(_Strict):
-    profile_link: str  # id of an entry of site.json "links" (Google Scholar)
+    profile_links: list[str]  # ids of entries of site.json "links" (Google Scholar, ORCID)
     thesis: ThesisData | None = None
     papers: list[PaperData]
 
@@ -79,6 +86,7 @@ class ResearchData(_Strict):
 class SiteData(_Strict):
     default_language: str
     site_url: str
+    repo_url: str
     name: str
     email: str
     links: list[LinkData] = []
@@ -90,7 +98,7 @@ class Content:
 
     site: SiteData
     experience: list[ExperienceData]
-    projects: list[ProjectData]
+    projects: list[ProjectGroupData]
     education: list[EducationData]
     skills: list[SkillGroupData]
     research: ResearchData
@@ -108,7 +116,6 @@ class UiText(_Strict):
     home: str
     research: str
     menu: str
-    scholar_cta: str
     experience: str
     projects: str
     education: str
@@ -118,7 +125,8 @@ class UiText(_Strict):
     present: str
     skip_to_content: str
     switch_language: str
-    footer: str
+    footer: str  # must contain {link}, replaced by the link to the repository
+    footer_link: str  # label of that link
 
 
 class ExperienceText(_Strict):
@@ -128,7 +136,6 @@ class ExperienceText(_Strict):
 
 
 class ProjectText(_Strict):
-    name: str
     description: str
 
 
@@ -164,6 +171,7 @@ class Translation(_Strict):
     links: dict[str, str]  # link id -> label
     experience: dict[str, ExperienceText]
     research: ResearchText
+    project_groups: dict[str, str]  # group id -> title
     projects: dict[str, ProjectText]
     education: dict[str, EducationText]
     skills: dict[str, SkillText]

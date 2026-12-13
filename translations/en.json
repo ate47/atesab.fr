@@ -1,10 +1,10 @@
 {
   "lang_name": "English",
   "html_lang": "en",
-  "page_title": "Antoine Willerval – Backend developer",
-  "description": "Resume of Antoine Willerval, backend developer: Java, Python, distributed systems and large-scale data.",
-  "headline": "Backend developer",
-  "summary": "Backend developer at **The QA Company** since 2022: **Java** then **Python**, on distributed systems and large-scale data (**SPARQL** engine, **RDF** graphs of several billion triples).",
+  "page_title": "Antoine Willerval – Backend developer, reverse engineer and modder",
+  "description": "Resume of Antoine Willerval: backend developer, reverse engineer and modder. Java, Python, distributed systems and large-scale data.",
+  "headline": "Backend developer, reverse engineer and modder",
+  "summary": "Backend developer at **The QA Company** since 2022, and modder in my free time.",
   "ui": {
     "experience": "Professional experience",
     "projects": "Projects",
@@ -15,27 +15,28 @@
     "present": "present",
     "skip_to_content": "Skip to content",
     "switch_language": "Switch language",
-    "footer": "Static site generated from a GitHub repository.",
+    "footer": "Static site generated from a {link}.",
     "home": "Home",
     "research": "Research",
     "menu": "Main navigation",
-    "scholar_cta": "See my Google Scholar profile",
     "pdf": "PDF",
     "presentation": "Slides",
     "poster": "Poster",
     "thesis": "Thesis",
-    "publications": "Publications"
+    "publications": "Publications",
+    "footer_link": "GitHub repository"
   },
   "links": {
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "scholar": "Google Scholar"
+    "scholar": "Google Scholar",
+    "orcid": "ORCID"
   },
   "experience": {
     "backend": {
       "title": "Backend developer",
       "location": "Saint-Étienne",
-      "description": "Full-time backend development: **Java** until March 2026, then **Python** since 2026. TODO: describe achievements (scope, data volumes, results)."
+      "description": "Backend development of a web application dedicated to AI: user and organisation management, authentication (**OAuth**), permissions and access control. **Java** until March 2026, then **Python** since 2026."
     },
     "thesis": {
       "title": "Developer – CIFRE PhD (R&D)",
@@ -43,7 +44,7 @@
       "description": "**Java** development of a horizontally scalable, distributed **SPARQL** endpoint (target: over ten billion RDF triples), in collaboration with the LIRIS laboratory in Lyon, alongside research work."
     },
     "qa-endpoint": {
-      "title": "Semantic Web – RDF graph storage and querying",
+      "title": "Internship: Semantic Web – RDF graph storage and querying",
       "location": "Saint-Étienne",
       "description": "Work on a **SPARQL** endpoint built on HDT and RDF4J: optimisation, bug fixing and pull requests on the open source repositories used by the endpoint."
     },
@@ -55,7 +56,7 @@
     "mods": {
       "title": "Open source game modding",
       "location": "Remote",
-      "description": "Mostly written in **Java 8-17** with the LWJGL library (OpenGL, OpenAL, OpenCL), available on GitHub with over a million recorded downloads."
+      "description": "Mostly written in **Java 8-17** with the LWJGL library (OpenGL, OpenAL, OpenCL), available on GitHub with over a million recorded downloads. Also mods and tools for **Call of Duty** (**GSC**, **C++**, **ANTLR4**), for most of the games since Black Ops 3."
     },
     "renovation": {
       "title": "Home renovation",
@@ -64,8 +65,46 @@
     }
   },
   "projects": {
+    "atian-cod-tools": {
+      "description": "Toolkit for various tasks, mainly related to Call of Duty."
+    },
+    "ida-hash-plugin": {
+      "description": "Plugin for the IDA decompiler that replaces hashed strings in the decompilation."
+    },
+    "cod-sources": {
+      "description": "Repositories where I share the decompiled data of some Call of Duty games. The last one holds other games and old game dumps."
+    },
+    "t8-atian-menu": {
+      "description": "GSC menu for Black Ops 4 and Black Ops Cold War."
+    },
+    "hashindex": {
+      "description": "Open hash index, compiled with the Atian tools."
+    },
+    "bohashtool": {
+      "description": "Old tool to try hashes against a directory of GSC files."
+    },
+    "horseinfo": {
+      "description": "Client mod that displays information about horses."
+    },
+    "xray": {
+      "description": "Implementation of the Xray mod."
+    },
+    "gm3-teleporter": {
+      "description": "Mod to teleport using spectator mode."
+    },
+    "autologin": {
+      "description": "Mod to automatically log in on offline-mode servers (AuthMe)."
+    },
+    "atehud": {
+      "description": "Old mod that I made in 2016."
+    },
+    "ts3-info": {
+      "description": "TeamSpeak 3 plugin that displays information."
+    },
+    "funland": {
+      "description": "Test project with OCaml."
+    },
     "this-site": {
-      "name": "atesab.fr",
       "description": "This site: generated with Python/Jinja2 from config files and deployed by GitHub Actions."
     }
   },
@@ -84,23 +123,23 @@
   "skills": {
     "programming": {
       "label": "Programming",
-      "text": "Good knowledge of **C/C++**, **Java** 17, **JavaScript**/**TypeScript** and **Python**, basic knowledge of R, of functional programming with **OCaml** and of logic programming with **Prolog**. Containerisation with **Docker** and CI with **GitHub Actions**."
-    },
-    "ml": {
-      "label": "Machine Learning",
-      "text": "Use of **Tensorflow 2** and **Scikit-learn**, knowledge of **BERT** models for natural language processing using Hugging Face **Transformers**."
-    },
-    "semweb": {
-      "label": "Semantic web",
-      "text": "Use of the **RDF4J**, RDF-HDT and **Jena** frameworks, use and understanding of HDT."
+      "text": "Good knowledge of C/C++, Java, JavaScript/TypeScript and Python, basic knowledge of R. Containerisation with Docker and CI with GitHub Actions."
     },
     "web": {
       "label": "Web",
-      "text": "Use of **React** and **Vue 3** (frontend), **Express**, **Spring** and **Flask** (backend)."
+      "text": "Frontend: React. Backend: Spring and FastAPI."
     },
-    "bot": {
-      "label": "Discord bot",
-      "text": "Creation of a Discord **bot** with the **Netty** framework (Java)."
+    "reverse": {
+      "label": "Reverse engineering",
+      "text": "Use of IDA Pro, understanding of x86 assembly and of the Windows API."
+    },
+    "semweb": {
+      "label": "Semantic web",
+      "text": "Use of the RDF4J, RDF-HDT and Jena frameworks, use and understanding of HDT."
+    },
+    "ai": {
+      "label": "AI",
+      "text": "LLM-assisted development with Claude, as a complement to my work as a developer."
     },
     "driving": {
       "label": "Driving licence",
@@ -120,5 +159,10 @@
   "research": {
     "intro": "Publications from my work on storing and querying large RDF graphs, carried out at The QA Company and the LIRIS laboratory.",
     "thesis_note": "Work in progress: unfinished and not reviewed."
+  },
+  "project_groups": {
+    "cod": "Call of Duty",
+    "minecraft": "Minecraft",
+    "misc": "Misc"
   }
 }

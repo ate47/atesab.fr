@@ -1,6 +1,7 @@
 {
   "default_language": "fr",
   "site_url": "https://atesab.fr",
+  "repo_url": "https://github.com/ate47/atesab.fr",
   "name": "Antoine Willerval",
   "email": "antoine.willerval@atesab.fr",
   "links": [
@@ -15,6 +16,10 @@
     {
       "id": "scholar",
       "url": "https://scholar.google.com/citations?user=T8-I9SsAAAAJ"
+    },
+    {
+      "id": "orcid",
+      "url": "https://orcid.org/0000-0003-2186-074X"
     }
   ]
 }

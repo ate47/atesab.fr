@@ -5,7 +5,7 @@
   {% for job in data.experience %}
   {% set t = tr.experience[job.id] %}
   <article>
-    <h2>{{ t.title }} <span class="at">· {{ job.company }}</span></h2>
+    <h2>{{ t.title }} <span class="at">· {% if job.company_url %}<a href="{{ job.company_url }}" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}</span></h2>
     <p class="meta">{{ job.start | date_range(job.end, tr.ui.present) }} · {{ t.location }}</p>
     <p>{{ t.description | md }}</p>
     {% if job.tech %}

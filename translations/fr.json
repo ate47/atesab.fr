@@ -1,10 +1,10 @@
 {
   "lang_name": "Français",
   "html_lang": "fr",
-  "page_title": "Antoine Willerval – Développeur backend",
-  "description": "CV d'Antoine Willerval, développeur backend : Java, Python, systèmes distribués et grands volumes de données.",
-  "headline": "Développeur backend",
-  "summary": "Développeur backend chez **The QA Company** depuis 2022 : **Java** puis **Python**, sur des systèmes distribués et de grands volumes de données (moteur **SPARQL**, graphes **RDF** de plusieurs milliards de triplets).",
+  "page_title": "Antoine Willerval – Développeur backend, reverse engineer et modder",
+  "description": "CV d'Antoine Willerval : développeur backend, reverse engineer et modder. Java, Python, systèmes distribués et grands volumes de données.",
+  "headline": "Développeur backend, reverse engineer et modder",
+  "summary": "Développeur backend chez **The QA Company** depuis 2022, et moddeur sur mon temps libre.",
   "ui": {
     "experience": "Expérience professionnelle",
     "projects": "Projets",
@@ -15,27 +15,28 @@
     "present": "présent",
     "skip_to_content": "Aller au contenu",
     "switch_language": "Changer de langue",
-    "footer": "Site statique généré depuis un dépôt GitHub.",
+    "footer": "Site statique généré depuis un {link}.",
     "home": "Accueil",
     "research": "Recherche",
     "menu": "Navigation principale",
-    "scholar_cta": "Voir mon profil Google Scholar",
     "pdf": "PDF",
     "presentation": "Présentation",
     "poster": "Poster",
     "thesis": "Thèse",
-    "publications": "Publications"
+    "publications": "Publications",
+    "footer_link": "dépôt GitHub"
   },
   "links": {
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "scholar": "Google Scholar"
+    "scholar": "Google Scholar",
+    "orcid": "ORCID"
   },
   "experience": {
     "backend": {
       "title": "Développeur backend",
       "location": "Saint-Étienne",
-      "description": "Développement backend à temps plein : **Java** jusqu'en mars 2026, puis **Python** depuis 2026. TODO : décrire les réalisations (périmètre, volumétrie, résultats)."
+      "description": "Développement backend d'une application web dédiée à l'IA : gestion des utilisateurs et des organisations, authentification (**OAuth**), permissions et contrôle d'accès. **Java** jusqu'en mars 2026, puis **Python** depuis 2026."
     },
     "thesis": {
       "title": "Développeur – Thèse CIFRE (R&D)",
@@ -43,7 +44,7 @@
       "description": "Développement en **Java** d'un endpoint **SPARQL** distribué et scalable horizontalement (objectif : plus de dix milliards de triplets RDF), en collaboration avec le laboratoire LIRIS à Lyon, en parallèle d'une activité de recherche."
     },
     "qa-endpoint": {
-      "title": "Semantic Web – Stockage et questionnement de graphe RDF",
+      "title": "Stage : Semantic Web – Stockage et questionnement de graphe RDF",
       "location": "Saint-Étienne",
       "description": "Travail sur un endpoint **SPARQL** utilisant HDT et RDF4J : optimisation, correction de bugs et création de pull requests sur des dépôts open source utilisés par l'endpoint."
     },
@@ -55,7 +56,7 @@
     "mods": {
       "title": "Développement de modifications de jeux open source",
       "location": "À distance",
-      "description": "Développements réalisés principalement en **Java 8-17** avec la bibliothèque LWJGL (OpenGL, OpenAL, OpenCL), disponibles sur GitHub avec plus d'un million de téléchargements recensés."
+      "description": "Développements réalisés principalement en **Java 8-17** avec la bibliothèque LWJGL (OpenGL, OpenAL, OpenCL), disponibles sur GitHub avec plus d'un million de téléchargements recensés. Création également de mods et d'outils pour **Call of Duty** (**GSC**, **C++**, **ANTLR4**), pour la plupart des jeux depuis Black Ops 3."
     },
     "renovation": {
       "title": "Rénovation",
@@ -64,8 +65,46 @@
     }
   },
   "projects": {
+    "atian-cod-tools": {
+      "description": "Boîte à outils pour différentes tâches, principalement liées à Call of Duty."
+    },
+    "ida-hash-plugin": {
+      "description": "Plugin pour le décompilateur IDA qui remplace les chaînes hachées dans la décompilation."
+    },
+    "cod-sources": {
+      "description": "Dépôts où je partage les données décompilées de certains jeux Call of Duty. Le dernier regroupe d'autres jeux et d'anciens dumps."
+    },
+    "t8-atian-menu": {
+      "description": "Menu GSC pour Black Ops 4 et Black Ops Cold War."
+    },
+    "hashindex": {
+      "description": "Index ouvert de hashs, compilé avec les Atian tools."
+    },
+    "bohashtool": {
+      "description": "Ancien outil pour tester des hashs dans un répertoire de fichiers GSC."
+    },
+    "horseinfo": {
+      "description": "Mod client qui affiche des informations sur les chevaux."
+    },
+    "xray": {
+      "description": "Implémentation du mod Xray."
+    },
+    "gm3-teleporter": {
+      "description": "Mod pour se téléporter en mode spectateur."
+    },
+    "autologin": {
+      "description": "Mod pour se connecter automatiquement sur les serveurs en mode hors ligne (AuthMe)."
+    },
+    "atehud": {
+      "description": "Ancien mod que j'ai créé en 2016."
+    },
+    "ts3-info": {
+      "description": "Plugin TeamSpeak 3 qui affiche des informations."
+    },
+    "funland": {
+      "description": "Projet de test avec OCaml."
+    },
     "this-site": {
-      "name": "atesab.fr",
       "description": "Ce site : généré en Python/Jinja2 depuis des fichiers de configuration et déployé par GitHub Actions."
     }
   },
@@ -84,23 +123,23 @@
   "skills": {
     "programming": {
       "label": "Programmation",
-      "text": "Bonnes connaissances en **C/C++**, **Java** 17, **JavaScript**/**TypeScript** et **Python**, connaissances élémentaires en R ainsi qu'en programmation fonctionnelle avec **OCaml** et programmation logique avec **Prolog**. Conteneurisation avec **Docker** et CI avec **GitHub Actions**."
-    },
-    "ml": {
-      "label": "Machine Learning",
-      "text": "Utilisation des frameworks **Tensorflow 2** et **Scikit-learn**, connaissance des modèles **BERT** en traitement des langages naturels avec les **Transformers** de Hugging Face."
-    },
-    "semweb": {
-      "label": "Web sémantique",
-      "text": "Utilisation des frameworks **RDF4J**, RDF-HDT et **Jena**, utilisation et compréhension de HDT."
+      "text": "Bonnes connaissances en C/C++, Java, JavaScript/TypeScript et Python, connaissances élémentaires en R. Conteneurisation avec Docker et CI avec GitHub Actions."
     },
     "web": {
       "label": "Web",
-      "text": "Utilisation des frameworks **React** et **Vue 3** (frontend), **Express**, **Spring** et **Flask** (backend)."
+      "text": "Frontend : React. Backend : Spring et FastAPI."
     },
-    "bot": {
-      "label": "Bot Discord",
-      "text": "Création d'un **bot** Discord avec le framework **Netty** (Java)."
+    "reverse": {
+      "label": "Reverse engineering",
+      "text": "Utilisation d'IDA Pro, compréhension de l'assembleur x86 et de l'API Windows."
+    },
+    "semweb": {
+      "label": "Web sémantique",
+      "text": "Utilisation des frameworks RDF4J, RDF-HDT et Jena, utilisation et compréhension de HDT."
+    },
+    "ai": {
+      "label": "IA",
+      "text": "Développement assisté par LLM avec Claude, en complément de mon travail de développeur."
     },
     "driving": {
       "label": "Permis de conduire",
@@ -120,5 +159,10 @@
   "research": {
     "intro": "Publications issues de mes travaux sur le stockage et l'interrogation de grands graphes RDF, menés chez The QA Company et au laboratoire LIRIS.",
     "thesis_note": "Version de travail, non finalisée et non relue."
+  },
+  "project_groups": {
+    "cod": "Call of Duty",
+    "minecraft": "Minecraft",
+    "misc": "Divers"
   }
 }

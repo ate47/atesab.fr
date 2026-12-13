@@ -3,8 +3,12 @@
 <h1>{{ tr.ui.research }}</h1>
 <section>
   <p>{{ tr.research.intro | md }}</p>
-  {% set profile = data.site.links | selectattr('id', 'equalto', data.research.profile_link) | first %}
-  <p><a href="{{ profile.url }}" rel="noopener">{{ tr.ui.scholar_cta }}</a></p>
+  <p class="doc-links">
+    {% for id in data.research.profile_links %}
+    {% set link = data.site.links | selectattr('id', 'equalto', id) | first %}
+    <a href="{{ link.url }}" rel="noopener">{{ tr.links[id] }}</a>
+    {% endfor %}
+  </p>
 </section>
 {% if data.research.thesis %}
 {% set th = data.research.thesis %}
@@ -20,25 +24,26 @@
 {% endif %}
 <section>
   <h2>{{ tr.ui.publications }}</h2>
-  <ol class="papers" reversed>
-    {% for p in data.research.papers %}
+  {% for year, papers in data.research.papers | groupby('year') | reverse %}
+  <h3 class="year">{{ year }}</h3>
+  <ul class="papers">
+    {% for p in papers %}
     <li>
       {% set files = paper_files[p.id] %}
-      {% set href = p.url or (files[0].url if files and files[0].kind == "pdf" else none) %}
-      {% if href %}<a href="{{ href }}" rel="noopener" lang="{{ p.lang }}">{{ p.title }}</a>{% else %}<span lang="{{ p.lang }}">{{ p.title }}</span>{% endif %}
-
+      <span class="title" lang="{{ p.lang }}">{{ p.title }}</span>
       <div class="meta">
         {% for a in p.authors %}{% if a.split()[-1] == data.site.name.split()[-1] %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{{ ", " if not loop.last }}{% endfor %}
       </div>
-      <div class="meta" lang="{{ p.lang }}">{{ p.venue }}, {{ p.year }}</div>
+      <div class="meta" lang="{{ p.lang }}">{{ p.venue }}</div>
       {% if files or p.links %}
-      <p class="paper-links">
+      <p class="doc-links">
         {% for f in files %}<a href="{{ f.url }}">{{ tr.ui[f.kind] }}</a>{% endfor %}
         {% for l in p.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}
       </p>
       {% endif %}
     </li>
     {% endfor %}
-  </ol>
+  </ul>
+  {% endfor %}
 </section>
 {% endblock %}

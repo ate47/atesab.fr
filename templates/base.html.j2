@@ -12,6 +12,9 @@
   <link rel="alternate" hreflang="{{ l.html_lang }}" href="{{ site_url }}{{ l.url }}">
   {% endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ default_url }}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/lang.js" defer></script>
   {% if dev %}
@@ -43,6 +46,7 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer>{{ tr.ui.footer }}</footer>
+  {% set before, after = tr.ui.footer.split('{link}') %}
+  <footer>{{ before }}<a href="{{ data.site.repo_url }}" rel="noopener">{{ tr.ui.footer_link }}</a>{{ after }}</footer>
 </body>
 </html>

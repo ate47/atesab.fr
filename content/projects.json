@@ -1,11 +1,205 @@
 [
   {
-    "id": "this-site",
-    "url": "https://github.com/ate47/atesab.fr",
-    "tech": [
-      "Python",
-      "Jinja2",
-      "GitHub Actions"
+    "id": "cod",
+    "projects": [
+      {
+        "id": "atian-cod-tools",
+        "name": "Atian Cod Tools",
+        "url": "https://github.com/ate47/atian-cod-tools",
+        "links": [
+          {
+            "label": "tools.atesab.fr",
+            "url": "https://tools.atesab.fr/"
+          }
+        ],
+        "tech": [
+          "C++",
+          "ANTLR4",
+          "CMake"
+        ]
+      },
+      {
+        "id": "ida-hash-plugin",
+        "name": "IDA hash plugin",
+        "url": "https://github.com/ate47/ida_hash_plugin",
+        "tech": [
+          "C++",
+          "CMake"
+        ]
+      },
+      {
+        "id": "cod-sources",
+        "name": "Call of Duty sources",
+        "links": [
+          {
+            "label": "bo3-source",
+            "url": "https://github.com/ate47/bo3-source"
+          },
+          {
+            "label": "bo4-source",
+            "url": "https://github.com/ate47/bo4-source"
+          },
+          {
+            "label": "bocw-source",
+            "url": "https://github.com/ate47/bocw-source"
+          },
+          {
+            "label": "mwiii-source",
+            "url": "https://github.com/ate47/mwiii-source"
+          },
+          {
+            "label": "bo6-source",
+            "url": "https://github.com/ate47/bo6-source"
+          },
+          {
+            "label": "bo7-source",
+            "url": "https://github.com/ate47/bo7-source"
+          },
+          {
+            "label": "oldcod-source",
+            "url": "https://github.com/ate47/oldcod-source"
+          }
+        ]
+      },
+      {
+        "id": "t8-atian-menu",
+        "name": "T8 Atian menu",
+        "url": "https://github.com/ate47/t8-atian-menu",
+        "links": [
+          {
+            "label": "ate47.github.io",
+            "url": "https://ate47.github.io/t8-atian-menu/"
+          }
+        ],
+        "tech": [
+          "GSC"
+        ]
+      },
+      {
+        "id": "hashindex",
+        "name": "hashindex",
+        "url": "https://github.com/ate47/hashindex"
+      },
+      {
+        "id": "bohashtool",
+        "name": "BOHashTool",
+        "url": "https://github.com/ate47/BOHashTool",
+        "tech": [
+          "Java"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "minecraft",
+    "projects": [
+      {
+        "id": "horseinfo",
+        "name": "HorseInfo",
+        "url": "https://github.com/ate47/HorseInfo",
+        "links": [
+          {
+            "label": "CurseForge",
+            "url": "https://www.curseforge.com/minecraft/mc-mods/horse-debug-info"
+          }
+        ],
+        "tech": [
+          "Java"
+        ]
+      },
+      {
+        "id": "xray",
+        "name": "Xray",
+        "url": "https://github.com/ate47/Xray",
+        "links": [
+          {
+            "label": "CurseForge",
+            "url": "https://www.curseforge.com/minecraft/mc-mods/xray-1-13-rift-modloader"
+          }
+        ],
+        "tech": [
+          "Java"
+        ]
+      },
+      {
+        "id": "gm3-teleporter",
+        "name": "GM3 Teleporter",
+        "url": "https://github.com/ate47/GM3-Teleporter",
+        "links": [
+          {
+            "label": "CurseForge",
+            "url": "https://www.curseforge.com/minecraft/mc-mods/gm3-teleporter"
+          }
+        ],
+        "tech": [
+          "Java"
+        ]
+      },
+      {
+        "id": "autologin",
+        "name": "AutoLoginMod",
+        "url": "https://github.com/ate47/AutoLoginMod",
+        "links": [
+          {
+            "label": "CurseForge",
+            "url": "https://www.curseforge.com/minecraft/mc-mods/the-autologin-mod-for-authme-server"
+          }
+        ],
+        "tech": [
+          "Java"
+        ]
+      },
+      {
+        "id": "atehud",
+        "name": "ATEHUD",
+        "url": "https://github.com/ate47/ATEHUD",
+        "links": [
+          {
+            "label": "CurseForge",
+            "url": "https://www.curseforge.com/minecraft/mc-mods/atehud"
+          }
+        ],
+        "tech": [
+          "Java"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "misc",
+    "projects": [
+      {
+        "id": "ts3-info",
+        "name": "Teamspeak 3 Plugin Information",
+        "url": "https://github.com/ate47/Teamspeak-3-Plugin-Information",
+        "links": [
+          {
+            "label": "TeamSpeak addons",
+            "url": "https://www.myteamspeak.com/addons/475ea792-d1cf-432e-abe7-331d50c4ec80"
+          }
+        ],
+        "tech": [
+          "C"
+        ]
+      },
+      {
+        "id": "funland",
+        "name": "Funland",
+        "url": "https://github.com/ate47/Funland",
+        "tech": [
+          "OCaml"
+        ]
+      },
+      {
+        "id": "this-site",
+        "name": "atesab.fr",
+        "url": "https://github.com/ate47/atesab.fr",
+        "tech": [
+          "Python",
+          "Jinja2",
+          "GitHub Actions"
+        ]
+      }
     ]
   }
 ]

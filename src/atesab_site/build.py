@@ -18,7 +18,7 @@ from .models import (
     Content,
     EducationData,
     ExperienceData,
-    ProjectData,
+    ProjectGroupData,
     ResearchData,
     SiteData,
     SkillGroupData,
@@ -113,7 +113,7 @@ def load_content(directory: Path) -> Content:
     return Content(
         site=load_json(directory / "site.json", TypeAdapter(SiteData)),
         experience=load_json(directory / "experience.json", TypeAdapter(list[ExperienceData])),
-        projects=load_json(directory / "projects.json", TypeAdapter(list[ProjectData])),
+        projects=load_json(directory / "projects.json", TypeAdapter(list[ProjectGroupData])),
         education=load_json(directory / "education.json", TypeAdapter(list[EducationData])),
         skills=load_json(directory / "skills.json", TypeAdapter(list[SkillGroupData])),
         research=load_json(directory / "research.json", TypeAdapter(ResearchData)),
@@ -125,18 +125,22 @@ def check_consistency(content: Content, code: str, tr: Translation) -> list[str]
     expected = {
         "links": {x.id for x in content.site.links},
         "experience": {x.id for x in content.experience},
-        "projects": {x.id for x in content.projects},
+        "project_groups": {g.id for g in content.projects},
+        "projects": {x.id for g in content.projects for x in g.projects},
         "education": {x.id for x in content.education},
         "skills": {x.id for x in content.skills},
     }
     actual = {
         "links": set(tr.links),
         "experience": set(tr.experience),
+        "project_groups": set(tr.project_groups),
         "projects": set(tr.projects),
         "education": set(tr.education),
         "skills": set(tr.skills),
     }
     errors: list[str] = []
+    if "{link}" not in tr.ui.footer:
+        errors.append(f"{code}: ui.footer must contain {{link}}")
     for section, ids in expected.items():
         errors += [f"{code}: missing '{section}.{i}'" for i in sorted(ids - actual[section])]
         errors += [f"{code}: unknown '{section}.{i}'" for i in sorted(actual[section] - ids)]
@@ -172,10 +176,11 @@ def check_content(content: Content) -> list[str]:
         if p.id == "thesis"
     ]
     link_ids = {x.id for x in content.site.links}
-    if content.research.profile_link not in link_ids:
-        errors.append(
-            f"research.json: profile_link '{content.research.profile_link}' is not in site.json"
-        )
+    errors += [
+        f"research.json: profile link '{i}' is not in site.json"
+        for i in content.research.profile_links
+        if i not in link_ids
+    ]
     return errors
 
 
