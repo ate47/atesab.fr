@@ -1,0 +1,124 @@
+{
+  "lang_name": "Français",
+  "html_lang": "fr",
+  "page_title": "Antoine Willerval – Développeur backend",
+  "description": "CV d'Antoine Willerval, développeur backend : Java, Python, systèmes distribués et grands volumes de données.",
+  "headline": "Développeur backend",
+  "summary": "Développeur backend chez **The QA Company** depuis 2022 : **Java** puis **Python**, sur des systèmes distribués et de grands volumes de données (moteur **SPARQL**, graphes **RDF** de plusieurs milliards de triplets).",
+  "ui": {
+    "experience": "Expérience professionnelle",
+    "projects": "Projets",
+    "education": "Formations",
+    "skills": "Compétences et intérêts",
+    "languages": "Langues",
+    "contact": "Contact",
+    "present": "présent",
+    "skip_to_content": "Aller au contenu",
+    "switch_language": "Changer de langue",
+    "footer": "Site statique généré depuis un dépôt GitHub.",
+    "home": "Accueil",
+    "research": "Recherche",
+    "menu": "Navigation principale",
+    "scholar_cta": "Voir mon profil Google Scholar",
+    "pdf": "PDF",
+    "presentation": "Présentation",
+    "poster": "Poster",
+    "thesis": "Thèse",
+    "publications": "Publications"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "scholar": "Google Scholar"
+  },
+  "experience": {
+    "backend": {
+      "title": "Développeur backend",
+      "location": "Saint-Étienne",
+      "description": "Développement backend à temps plein : **Java** jusqu'en mars 2026, puis **Python** depuis 2026. TODO : décrire les réalisations (périmètre, volumétrie, résultats)."
+    },
+    "thesis": {
+      "title": "Développeur – Thèse CIFRE (R&D)",
+      "location": "Saint-Étienne / Lyon",
+      "description": "Développement en **Java** d'un endpoint **SPARQL** distribué et scalable horizontalement (objectif : plus de dix milliards de triplets RDF), en collaboration avec le laboratoire LIRIS à Lyon, en parallèle d'une activité de recherche."
+    },
+    "qa-endpoint": {
+      "title": "Semantic Web – Stockage et questionnement de graphe RDF",
+      "location": "Saint-Étienne",
+      "description": "Travail sur un endpoint **SPARQL** utilisant HDT et RDF4J : optimisation, correction de bugs et création de pull requests sur des dépôts open source utilisés par l'endpoint."
+    },
+    "travelassist": {
+      "title": "Machine learning – Natural Language Processing",
+      "location": "Saint-Étienne",
+      "description": "Développement d'un serveur d'apprentissage pour classifier des messages utilisateurs en **langage naturel**, ainsi que son intégration dans une architecture **NodeJS**-**Vue 3**."
+    },
+    "mods": {
+      "title": "Développement de modifications de jeux open source",
+      "location": "À distance",
+      "description": "Développements réalisés principalement en **Java 8-17** avec la bibliothèque LWJGL (OpenGL, OpenAL, OpenCL), disponibles sur GitHub avec plus d'un million de téléchargements recensés."
+    },
+    "renovation": {
+      "title": "Rénovation",
+      "location": "Montpellier",
+      "description": "Travail pendant les vacances dans l'entreprise familiale : plomberie, pose de carrelage, électricité, installation de prises téléphoniques et de câbles coaxiaux."
+    }
+  },
+  "projects": {
+    "this-site": {
+      "name": "atesab.fr",
+      "description": "Ce site : généré en Python/Jinja2 depuis des fichiers de configuration et déployé par GitHub Actions."
+    }
+  },
+  "education": {
+    "phd": {
+      "degree": "Thèse CIFRE en informatique (non soutenue)",
+      "location": "Lyon",
+      "description": "Réalisation d'un endpoint SPARQL scalable et distribué pouvant gérer au moins une dizaine de milliards de triplets RDF."
+    },
+    "master": {
+      "degree": "Master Informatique – Données et Systèmes connectés",
+      "location": "Saint-Étienne",
+      "description": "Machine Learning, dont Deep Learning et traitement des langages naturels avec Tensorflow, Prolog et Scikit-learn. Lecture du web sémantique avec SPARQL et connaissance de formats RDF comme Turtle ou RDF/XML. Réalisation d'un site web avec Vue.js 3 et Spring Boot avec intégration d'une API REST. Étude des méthodes d'optimisation et d'algorithmique avancées. Coordination multi-agents avec le framework JaCaMo et principes du web sémantique avec le framework Apache Jena."
+    }
+  },
+  "skills": {
+    "programming": {
+      "label": "Programmation",
+      "text": "Bonnes connaissances en **C/C++**, **Java** 17, **JavaScript**/**TypeScript** et **Python**, connaissances élémentaires en R ainsi qu'en programmation fonctionnelle avec **OCaml** et programmation logique avec **Prolog**. Conteneurisation avec **Docker** et CI avec **GitHub Actions**."
+    },
+    "ml": {
+      "label": "Machine Learning",
+      "text": "Utilisation des frameworks **Tensorflow 2** et **Scikit-learn**, connaissance des modèles **BERT** en traitement des langages naturels avec les **Transformers** de Hugging Face."
+    },
+    "semweb": {
+      "label": "Web sémantique",
+      "text": "Utilisation des frameworks **RDF4J**, RDF-HDT et **Jena**, utilisation et compréhension de HDT."
+    },
+    "web": {
+      "label": "Web",
+      "text": "Utilisation des frameworks **React** et **Vue 3** (frontend), **Express**, **Spring** et **Flask** (backend)."
+    },
+    "bot": {
+      "label": "Bot Discord",
+      "text": "Création d'un **bot** Discord avec le framework **Netty** (Java)."
+    },
+    "driving": {
+      "label": "Permis de conduire",
+      "text": "Permis B."
+    }
+  },
+  "spoken_languages": [
+    {
+      "name": "Français",
+      "level": "langue maternelle"
+    },
+    {
+      "name": "Anglais",
+      "level": "parlé et écrit, TOEIC : 865 (20/01/2022)"
+    }
+  ],
+  "research": {
+    "intro": "Publications issues de mes travaux sur le stockage et l'interrogation de grands graphes RDF, menés chez The QA Company et au laboratoire LIRIS.",
+    "thesis_note": "Version de travail, non finalisée et non relue."
+  }
+}

@@ -1,0 +1,16 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<h1>{{ tr.ui.projects }}</h1>
+<section>
+  {% for p in data.projects %}
+  {% set t = tr.projects[p.id] %}
+  <article>
+    <h2>{% if p.url %}<a href="{{ p.url }}" rel="noopener">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
+    <p>{{ t.description }}</p>
+    {% if p.tech %}
+    <p class="tags">{% for x in p.tech %}<span>{{ x }}</span>{% endfor %}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

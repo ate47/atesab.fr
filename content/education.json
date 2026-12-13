@@ -1,0 +1,14 @@
+[
+  {
+    "id": "phd",
+    "school": "Université Claude Bernard Lyon 1 / LIRIS",
+    "start": "2022",
+    "end": "2025"
+  },
+  {
+    "id": "master",
+    "school": "Université Jean Monnet",
+    "start": "2020",
+    "end": "2022"
+  }
+]

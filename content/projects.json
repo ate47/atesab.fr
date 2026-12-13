@@ -1,0 +1,11 @@
+[
+  {
+    "id": "this-site",
+    "url": "https://github.com/ate47/atesab.fr",
+    "tech": [
+      "Python",
+      "Jinja2",
+      "GitHub Actions"
+    ]
+  }
+]

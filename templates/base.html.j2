@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ tr.html_lang }}" data-lang="{{ lang.code }}" data-default="{{ default }}" data-langs="{{ langs | map(attribute='code') | join(',') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ tr.description }}">
+  <meta name="color-scheme" content="light dark">
+  {% set site_url = data.site.site_url.rstrip('/') %}
+  <link rel="canonical" href="{{ site_url }}{{ lang.url }}">
+  {% for l in langs %}
+  <link rel="alternate" hreflang="{{ l.html_lang }}" href="{{ site_url }}{{ l.url }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ default_url }}">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/lang.js" defer></script>
+  {% if dev %}
+  <script src="/__livereload.js" defer></script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">{{ tr.ui.skip_to_content }}</a>
+  <header class="top">
+    <div>
+      <p class="name"><a href="{{ nav[0].url }}">{{ data.site.name }}</a></p>
+      <p class="headline">{{ tr.headline }}</p>
+    </div>
+    <nav class="lang" aria-label="{{ tr.ui.switch_language }}">
+      {% for l in langs if l.code != lang.code %}
+      <a href="{{ l.url }}" hreflang="{{ l.html_lang }}" lang="{{ l.html_lang }}" data-switch="{{ l.code }}">{{ l.name }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <nav aria-label="{{ tr.ui.menu }}">
+    <ul class="menu">
+      {% for item in nav %}
+      <li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>{{ tr.ui.footer }}</footer>
+</body>
+</html>

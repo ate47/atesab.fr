@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<h1>{{ tr.ui.education }}</h1>
+<section>
+  {% for e in data.education %}
+  {% set t = tr.education[e.id] %}
+  <article>
+    <h2>{{ t.degree }} <span class="at">· {{ e.school }}</span></h2>
+    <p class="meta">{{ e.start | date_range(e.end, tr.ui.present) }} · {{ t.location }}</p>
+    <p>{{ t.description | md }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

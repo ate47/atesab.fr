@@ -1,0 +1,22 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<h1>{{ tr.ui.skills }}</h1>
+<section>
+  <dl class="skills">
+    {% for g in data.skills %}
+    <dt>{{ tr.skills[g.id].label }}</dt>
+    <dd>{{ tr.skills[g.id].text | md }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+{% if tr.spoken_languages %}
+<section>
+  <h2>{{ tr.ui.languages }}</h2>
+  <ul class="inline">
+    {% for s in tr.spoken_languages %}
+    <li>{{ s.name }} <span class="meta">({{ s.level }})</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

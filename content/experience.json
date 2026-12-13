@@ -1,0 +1,60 @@
+[
+  {
+    "id": "backend",
+    "company": "The QA Company",
+    "start": "2025-11",
+    "end": null,
+    "tech": [
+      "Java",
+      "Python"
+    ]
+  },
+  {
+    "id": "thesis",
+    "company": "The QA Company",
+    "start": "2022-09",
+    "end": "2025-10",
+    "tech": [
+      "Java",
+      "SPARQL",
+      "RDF"
+    ]
+  },
+  {
+    "id": "qa-endpoint",
+    "company": "The QA Company",
+    "start": "2022-02",
+    "end": "2022-07",
+    "tech": [
+      "SPARQL",
+      "HDT",
+      "RDF4J"
+    ]
+  },
+  {
+    "id": "travelassist",
+    "company": "TravelAssist",
+    "start": "2021",
+    "end": "2021",
+    "tech": [
+      "NodeJS",
+      "Vue 3"
+    ]
+  },
+  {
+    "id": "mods",
+    "company": "CurseForge, SpigotMC, Modrinth",
+    "start": "2016",
+    "end": null,
+    "tech": [
+      "Java",
+      "LWJGL"
+    ]
+  },
+  {
+    "id": "renovation",
+    "company": "Bulle de Bain",
+    "start": "2015",
+    "end": "2018"
+  }
+]

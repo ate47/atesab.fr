@@ -1,0 +1,20 @@
+{
+  "default_language": "fr",
+  "site_url": "https://atesab.fr",
+  "name": "Antoine Willerval",
+  "email": "antoine.willerval@atesab.fr",
+  "links": [
+    {
+      "id": "github",
+      "url": "https://github.com/ate47"
+    },
+    {
+      "id": "linkedin",
+      "url": "https://www.linkedin.com/in/antoine-willerval"
+    },
+    {
+      "id": "scholar",
+      "url": "https://scholar.google.com/citations?user=T8-I9SsAAAAJ"
+    }
+  ]
+}

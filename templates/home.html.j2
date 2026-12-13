@@ -1,0 +1,16 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<h1>{{ tr.headline }}</h1>
+<section>
+  <p class="lead">{{ tr.summary | md }}</p>
+</section>
+<section>
+  <h2>{{ tr.ui.contact }}</h2>
+  <ul class="inline">
+    <li><a href="mailto:{{ data.site.email }}">{{ data.site.email }}</a></li>
+    {% for l in data.site.links %}
+    <li><a href="{{ l.url }}" rel="me noopener">{{ tr.links[l.id] }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

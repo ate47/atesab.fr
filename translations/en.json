@@ -1,0 +1,124 @@
+{
+  "lang_name": "English",
+  "html_lang": "en",
+  "page_title": "Antoine Willerval – Backend developer",
+  "description": "Resume of Antoine Willerval, backend developer: Java, Python, distributed systems and large-scale data.",
+  "headline": "Backend developer",
+  "summary": "Backend developer at **The QA Company** since 2022: **Java** then **Python**, on distributed systems and large-scale data (**SPARQL** engine, **RDF** graphs of several billion triples).",
+  "ui": {
+    "experience": "Professional experience",
+    "projects": "Projects",
+    "education": "Education",
+    "skills": "Skills and interests",
+    "languages": "Languages",
+    "contact": "Contact",
+    "present": "present",
+    "skip_to_content": "Skip to content",
+    "switch_language": "Switch language",
+    "footer": "Static site generated from a GitHub repository.",
+    "home": "Home",
+    "research": "Research",
+    "menu": "Main navigation",
+    "scholar_cta": "See my Google Scholar profile",
+    "pdf": "PDF",
+    "presentation": "Slides",
+    "poster": "Poster",
+    "thesis": "Thesis",
+    "publications": "Publications"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "scholar": "Google Scholar"
+  },
+  "experience": {
+    "backend": {
+      "title": "Backend developer",
+      "location": "Saint-Étienne",
+      "description": "Full-time backend development: **Java** until March 2026, then **Python** since 2026. TODO: describe achievements (scope, data volumes, results)."
+    },
+    "thesis": {
+      "title": "Developer – CIFRE PhD (R&D)",
+      "location": "Saint-Étienne / Lyon",
+      "description": "**Java** development of a horizontally scalable, distributed **SPARQL** endpoint (target: over ten billion RDF triples), in collaboration with the LIRIS laboratory in Lyon, alongside research work."
+    },
+    "qa-endpoint": {
+      "title": "Semantic Web – RDF graph storage and querying",
+      "location": "Saint-Étienne",
+      "description": "Work on a **SPARQL** endpoint built on HDT and RDF4J: optimisation, bug fixing and pull requests on the open source repositories used by the endpoint."
+    },
+    "travelassist": {
+      "title": "Machine learning – Natural Language Processing",
+      "location": "Saint-Étienne",
+      "description": "Development of a training server classifying user messages written in **natural language**, and its integration into a **NodeJS**-**Vue 3** architecture."
+    },
+    "mods": {
+      "title": "Open source game modding",
+      "location": "Remote",
+      "description": "Mostly written in **Java 8-17** with the LWJGL library (OpenGL, OpenAL, OpenCL), available on GitHub with over a million recorded downloads."
+    },
+    "renovation": {
+      "title": "Home renovation",
+      "location": "Montpellier",
+      "description": "Holiday work in the family business: plumbing, tiling, electrical work, and installation of telephone sockets and coaxial cables."
+    }
+  },
+  "projects": {
+    "this-site": {
+      "name": "atesab.fr",
+      "description": "This site: generated with Python/Jinja2 from config files and deployed by GitHub Actions."
+    }
+  },
+  "education": {
+    "phd": {
+      "degree": "CIFRE PhD in computer science (not defended)",
+      "location": "Lyon",
+      "description": "Design of a scalable, distributed SPARQL endpoint able to handle at least ten billion RDF triples."
+    },
+    "master": {
+      "degree": "MSc in Computer Science – Data and Connected Systems",
+      "location": "Saint-Étienne",
+      "description": "Machine learning, including deep learning and natural language processing with Tensorflow, Prolog and Scikit-learn. Reading the semantic web with SPARQL and knowledge of RDF formats such as Turtle and RDF/XML. Built a website with Vue.js 3 and Spring Boot, including a REST API. Study of optimisation methods and advanced algorithmics. Multi-agent coordination with the JaCaMo framework and semantic web principles with the Apache Jena framework."
+    }
+  },
+  "skills": {
+    "programming": {
+      "label": "Programming",
+      "text": "Good knowledge of **C/C++**, **Java** 17, **JavaScript**/**TypeScript** and **Python**, basic knowledge of R, of functional programming with **OCaml** and of logic programming with **Prolog**. Containerisation with **Docker** and CI with **GitHub Actions**."
+    },
+    "ml": {
+      "label": "Machine Learning",
+      "text": "Use of **Tensorflow 2** and **Scikit-learn**, knowledge of **BERT** models for natural language processing using Hugging Face **Transformers**."
+    },
+    "semweb": {
+      "label": "Semantic web",
+      "text": "Use of the **RDF4J**, RDF-HDT and **Jena** frameworks, use and understanding of HDT."
+    },
+    "web": {
+      "label": "Web",
+      "text": "Use of **React** and **Vue 3** (frontend), **Express**, **Spring** and **Flask** (backend)."
+    },
+    "bot": {
+      "label": "Discord bot",
+      "text": "Creation of a Discord **bot** with the **Netty** framework (Java)."
+    },
+    "driving": {
+      "label": "Driving licence",
+      "text": "Category B."
+    }
+  },
+  "spoken_languages": [
+    {
+      "name": "French",
+      "level": "native"
+    },
+    {
+      "name": "English",
+      "level": "spoken and written, TOEIC: 865 (2022-01-20)"
+    }
+  ],
+  "research": {
+    "intro": "Publications from my work on storing and querying large RDF graphs, carried out at The QA Company and the LIRIS laboratory.",
+    "thesis_note": "Work in progress: unfinished and not reviewed."
+  }
+}

@@ -1,0 +1,17 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<h1>{{ tr.ui.experience }}</h1>
+<section>
+  {% for job in data.experience %}
+  {% set t = tr.experience[job.id] %}
+  <article>
+    <h2>{{ t.title }} <span class="at">· {{ job.company }}</span></h2>
+    <p class="meta">{{ job.start | date_range(job.end, tr.ui.present) }} · {{ t.location }}</p>
+    <p>{{ t.description | md }}</p>
+    {% if job.tech %}
+    <p class="tags">{% for x in job.tech %}<span>{{ x }}</span>{% endfor %}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

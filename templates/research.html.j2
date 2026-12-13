@@ -1,0 +1,44 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<h1>{{ tr.ui.research }}</h1>
+<section>
+  <p>{{ tr.research.intro | md }}</p>
+  {% set profile = data.site.links | selectattr('id', 'equalto', data.research.profile_link) | first %}
+  <p><a href="{{ profile.url }}" rel="noopener">{{ tr.ui.scholar_cta }}</a></p>
+</section>
+{% if data.research.thesis %}
+{% set th = data.research.thesis %}
+{% set th_files = paper_files["thesis"] %}
+<section>
+  <h2>{{ tr.ui.thesis }}</h2>
+  <p>
+    {% if th_files %}<a href="{{ th_files[0].url }}" lang="{{ th.lang }}">{{ th.title }}</a>{% else %}<span lang="{{ th.lang }}">{{ th.title }}</span>{% endif %}
+    {% if th.year %}<span class="meta">({{ th.year }})</span>{% endif %}
+  </p>
+  <p class="meta">{{ tr.research.thesis_note }}</p>
+</section>
+{% endif %}
+<section>
+  <h2>{{ tr.ui.publications }}</h2>
+  <ol class="papers" reversed>
+    {% for p in data.research.papers %}
+    <li>
+      {% set files = paper_files[p.id] %}
+      {% set href = p.url or (files[0].url if files and files[0].kind == "pdf" else none) %}
+      {% if href %}<a href="{{ href }}" rel="noopener" lang="{{ p.lang }}">{{ p.title }}</a>{% else %}<span lang="{{ p.lang }}">{{ p.title }}</span>{% endif %}
+
+      <div class="meta">
+        {% for a in p.authors %}{% if a.split()[-1] == data.site.name.split()[-1] %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{{ ", " if not loop.last }}{% endfor %}
+      </div>
+      <div class="meta" lang="{{ p.lang }}">{{ p.venue }}, {{ p.year }}</div>
+      {% if files or p.links %}
+      <p class="paper-links">
+        {% for f in files %}<a href="{{ f.url }}">{{ tr.ui[f.kind] }}</a>{% endfor %}
+        {% for l in p.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}
+      </p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
