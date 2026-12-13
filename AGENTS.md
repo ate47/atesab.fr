@@ -34,7 +34,7 @@ uv run ty check
 | `templates/` | `base.html.j2` (layout, menu, language switcher, footer) and one template per page. |
 | `static/` | Copied as-is to the site root: `style.css`, `lang.js`, `.htaccess`, `papers/`, favicons. |
 | `src/atesab_site/` | `models.py` (pydantic schema), `build.py` (renderer, validation), `serve.py` (dev server). |
-| `.github/workflows/` | `ci.yml` (lint, types, build), `deploy.yml` (CI then SFTP upload of `dist/`). |
+| `.github/workflows/` | `build.yml` (lint, types, build, then SFTP upload of `dist/` on `main`). |
 
 ## Style
 
@@ -107,14 +107,13 @@ The build fails on a PDF in that folder that matches no paper `id` or variant (t
 
 ## Deployment
 
-`deploy.yml` runs CI, then uploads `dist/` over SFTP on every push to `main`, using the `production`
-environment of the GitHub repository with these secrets:
+`build.yml` is the only workflow: on pull requests and pushes it runs ruff, ty and the build. The last step,
+`uv run atesab-deploy` (`src/atesab_site/deploy.py`, paramiko), only runs on a push to `main` (or a manual run
+on `main`) **and** when the three secrets below are set. It connects over SFTP (password; the server key is not pinned),
+uploads `dist/` to `~/www.new`, deletes `~/www` recursively, then renames `www.new` to `www`. The remote
+directory is `www`, hard-coded. Anything else in `~/www` is lost on every deploy.
 
 | Secret | Value |
 | --- | --- |
 | `DEPLOY_HOST` | SFTP host name |
 | `DEPLOY_USER` / `DEPLOY_PASSWORD` | SFTP credentials |
-| `DEPLOY_REMOTE_DIR` | Web root on the server (e.g. `www`) |
-| `DEPLOY_KNOWN_HOSTS` | Output of `ssh-keyscan -t ed25519 <host>` (pins the server key) |
-
-Files removed from the repository are not deleted on the server (no `--delete`).
