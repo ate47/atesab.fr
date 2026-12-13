@@ -1,10 +1,11 @@
 {% extends "base.html.j2" %}
+{% from "_icons.html.j2" import icon %}
 {% block content %}
 <h1>{{ tr.ui.skills }}</h1>
 <section>
   <dl class="skills">
     {% for g in data.skills %}
-    <dt>{{ tr.skills[g.id].label }}</dt>
+    <dt>{{ icon(g.id) }}{{ tr.skills[g.id].label }}</dt>
     <dd>{{ tr.skills[g.id].text | md }}</dd>
     {% endfor %}
   </dl>

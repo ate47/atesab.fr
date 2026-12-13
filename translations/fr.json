@@ -15,7 +15,7 @@
     "present": "présent",
     "skip_to_content": "Aller au contenu",
     "switch_language": "Changer de langue",
-    "footer": "Site statique généré depuis un {link}.",
+    "footer": "Site statique généré depuis un {link}. Ce site a lui-même été généré avec une IA : il sert uniquement à présenter mon travail, pas à démontrer des compétences frontend.",
     "home": "Accueil",
     "research": "Recherche",
     "menu": "Navigation principale",

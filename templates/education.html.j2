@@ -1,13 +1,19 @@
 {% extends "base.html.j2" %}
 {% block content %}
 <h1>{{ tr.ui.education }}</h1>
-<section>
+<section class="timeline">
   {% for e in data.education %}
   {% set t = tr.education[e.id] %}
   <article>
-    <h2>{{ t.degree }} <span class="at">· {{ e.school }}</span></h2>
-    <p class="meta">{{ e.start | date_range(e.end, tr.ui.present) }} · {{ t.location }}</p>
-    <p>{{ t.description | md }}</p>
+    <div class="when">
+      <p class="dates">{{ e.start | date_range(e.end, tr.ui.present) }}</p>
+      <p class="where">{{ t.location }}</p>
+    </div>
+    <div class="what">
+      <h2>{{ t.degree }}</h2>
+      <p class="org">{{ e.school }}</p>
+      <p>{{ t.description | md }}</p>
+    </div>
   </article>
   {% endfor %}
 </section>

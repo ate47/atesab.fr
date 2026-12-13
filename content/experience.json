@@ -38,6 +38,7 @@
   {
     "id": "travelassist",
     "company": "TravelAssist",
+    "company_url": "https://www.travelassist.io/",
     "start": "2021",
     "end": "2021",
     "tech": [

@@ -22,6 +22,7 @@ from .models import (
     ResearchData,
     SiteData,
     SkillGroupData,
+    TagColors,
     Translation,
 )
 
@@ -29,6 +30,9 @@ from .models import (
 EN_DASH = chr(0x2013)
 # static/papers/{id}.pdf is the paper; {id}.<variant>.pdf are extra documents. Shown in this order.
 PAPER_VARIANTS = ("presentation", "poster")
+# static/images/projects/{id}.<ext> is the picture of a project; otherwise the default one is used.
+PROJECT_IMAGE_EXTENSIONS = ("webp", "png", "jpg", "jpeg", "svg")
+DEFAULT_PROJECT_IMAGE = "/images/project-default.svg"
 PAGES = ("home", "experience", "research", "projects", "education", "skills")
 
 
@@ -91,6 +95,19 @@ def markup(value: str) -> Markup:
     return Markup(_BOLD.sub(r"<strong>\1</strong>", str(escape(value))))  # noqa: S704
 
 
+def tag_slug(name: str) -> str:
+    """'C++' -> 'cpp', 'Vue 3' -> 'vue-3': the CSS class suffix of a tag."""
+    return re.sub(r"[^a-z0-9]+", "-", name.replace("+", "p").replace("#", "sharp").lower()).strip(
+        "-"
+    )
+
+
+def tags_css(colors: TagColors) -> str:
+    """One rule per coloured tag (inline styles are forbidden by the CSP, so this is generated)."""
+    rules = [f".tags .tag-{tag_slug(n)}::before {{ background: {c}; }}" for n, c in colors.items()]
+    return "\n".join(["/* generated from content/tags.json */", *rules, ""])
+
+
 def date_range(start: str, end: str | None, ongoing: str) -> str:
     """'2022-09', None -> '09/2022 - <ongoing>'; same start and end collapses to one date."""
     if end == start:
@@ -117,6 +134,7 @@ def load_content(directory: Path) -> Content:
         education=load_json(directory / "education.json", TypeAdapter(list[EducationData])),
         skills=load_json(directory / "skills.json", TypeAdapter(list[SkillGroupData])),
         research=load_json(directory / "research.json", TypeAdapter(ResearchData)),
+        tag_colors=load_json(directory / "tags.json", TypeAdapter(TagColors)),
     )
 
 
@@ -169,6 +187,28 @@ def find_paper_files(content: Content, root: Path) -> tuple[dict[str, list[Paper
     return ordered, errors
 
 
+def find_project_images(content: Content, root: Path) -> tuple[dict[str, str], list[str]]:
+    """Pick static/images/projects/{id}.<ext> for each project; report files matching nothing."""
+    directory = root / "static" / "images" / "projects"
+    ids = {x.id for g in content.projects for x in g.projects}
+    images: dict[str, str] = {}
+    errors: list[str] = []
+    for path in sorted(directory.iterdir()) if directory.is_dir() else []:
+        if path.name == ".gitkeep":
+            continue
+        ext = path.suffix.lstrip(".").lower()
+        if path.stem not in ids or ext not in PROJECT_IMAGE_EXTENSIONS:
+            errors.append(
+                f"static/images/projects/{path.name}: expected <project id>."
+                f"({'|'.join(PROJECT_IMAGE_EXTENSIONS)}), ids: {', '.join(sorted(ids))}"
+            )
+        elif path.stem in images:
+            errors.append(f"static/images/projects/: several images for '{path.stem}'")
+        else:
+            images[path.stem] = f"/images/projects/{path.name}"
+    return {i: images.get(i, DEFAULT_PROJECT_IMAGE) for i in ids}, errors
+
+
 def check_content(content: Content) -> list[str]:
     errors = [
         "research.json: a paper cannot use the reserved id 'thesis'"
@@ -197,6 +237,8 @@ def build(root: Path, out: Path, *, dev: bool = False) -> list[str]:
     errors = check_content(content)
     paper_files, file_errors = find_paper_files(content, root)
     errors += file_errors
+    project_images, image_errors = find_project_images(content, root)
+    errors += image_errors
     for code, tr in translations.items():
         errors += check_consistency(content, code, tr)
     if errors:
@@ -210,6 +252,7 @@ def build(root: Path, out: Path, *, dev: bool = False) -> list[str]:
         lstrip_blocks=True,
     )
     env.filters["md"] = markup
+    env.filters["tag_slug"] = tag_slug
     env.filters["date_range"] = date_range
 
     pages = available_pages(content)
@@ -246,6 +289,7 @@ def build(root: Path, out: Path, *, dev: bool = False) -> list[str]:
                 page=page,
                 page_title=title,
                 paper_files=paper_files,
+                project_images=project_images,
                 dev=dev,
             )
             url = page_url(page, code, default)
@@ -263,6 +307,7 @@ def build(root: Path, out: Path, *, dev: bool = False) -> list[str]:
             "",
         ]
     )
+    (out / "tags.css").write_text(tags_css(content.tag_colors), encoding="utf-8")
     (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     robots = f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
     (out / "robots.txt").write_text(robots, encoding="utf-8")

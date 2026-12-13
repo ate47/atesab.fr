@@ -1,16 +1,22 @@
 {% extends "base.html.j2" %}
 {% block content %}
 <h1>{{ tr.ui.experience }}</h1>
-<section>
+<section class="timeline">
   {% for job in data.experience %}
   {% set t = tr.experience[job.id] %}
   <article>
-    <h2>{{ t.title }} <span class="at">· {% if job.company_url %}<a href="{{ job.company_url }}" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}</span></h2>
-    <p class="meta">{{ job.start | date_range(job.end, tr.ui.present) }} · {{ t.location }}</p>
-    <p>{{ t.description | md }}</p>
-    {% if job.tech %}
-    <p class="tags">{% for x in job.tech %}<span>{{ x }}</span>{% endfor %}</p>
-    {% endif %}
+    <div class="when">
+      <p class="dates">{{ job.start | date_range(job.end, tr.ui.present) }}</p>
+      <p class="where">{{ t.location }}</p>
+    </div>
+    <div class="what">
+      <h2>{{ t.title }}</h2>
+      <p class="org">{% if job.company_url %}<a href="{{ job.company_url }}" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}</p>
+      <p>{{ t.description | md }}</p>
+      {% if job.tech %}
+      <p class="tags">{% for x in job.tech %}<span class="tag-{{ x | tag_slug }}">{{ x }}</span>{% endfor %}</p>
+      {% endif %}
+    </div>
   </article>
   {% endfor %}
 </section>

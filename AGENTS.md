@@ -36,6 +36,22 @@ uv run ty check
 | `src/atesab_site/` | `models.py` (pydantic schema), `build.py` (renderer, validation), `serve.py` (dev server). |
 | `.github/workflows/` | `ci.yml` (lint, types, build), `deploy.yml` (CI then SFTP upload of `dist/`). |
 
+## Style
+
+Light theme only (white page, dark green accent), flat full-width layout without cards (timeline rows for experience and education, year rows for papers, tiles for projects), plain hand-written CSS in `static/style.css`, no JS
+and no external font or CDN (the `.htaccess` CSP only allows same-origin resources). The print stylesheet hides
+the menu and images.
+
+**Project pictures:** drop `static/images/projects/<project id>.(webp|png|jpg|jpeg|svg)`; it is picked up by file
+name. Projects without one use `static/images/project-default.svg`. The build fails on an image that matches no
+project id or on two images for the same id.
+
+**Icons and flags:** inline SVG in `templates/_icons.html.j2` (no external file, the CSP only allows same-origin
+resources). `icon(name)` is used for the contact links (keyed by the link `id` of `content/site.json`), the menu
+(keyed by page) and the skill groups (keyed by skill `id`). An unknown name gets a plain dot (an "external link"
+icon for contact links); add it to the macro. `flag(code)` draws the flag of a language code (`fr`, `en`) in the
+language switcher, and nothing for a language without one.
+
 ## Favicon
 
 `favicon.ico`, `icon-192.png` and `apple-touch-icon.png` in `static/` come from `as.jpg` (repo root, not deployed),

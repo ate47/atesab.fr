@@ -15,12 +15,13 @@
         "tech": [
           "C++",
           "ANTLR4",
-          "CMake"
+          "CMake",
+          "MCP"
         ]
       },
       {
         "id": "ida-hash-plugin",
-        "name": "IDA hash plugin",
+        "name": "IDA Hash Plugin",
         "url": "https://github.com/ate47/ida_hash_plugin",
         "tech": [
           "C++",
@@ -59,6 +60,9 @@
             "label": "oldcod-source",
             "url": "https://github.com/ate47/oldcod-source"
           }
+        ],
+        "tech": [
+          "GSC"
         ]
       },
       {
@@ -77,7 +81,7 @@
       },
       {
         "id": "hashindex",
-        "name": "hashindex",
+        "name": "HashIndex",
         "url": "https://github.com/ate47/hashindex"
       },
       {

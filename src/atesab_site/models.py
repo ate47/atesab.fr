@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 
 class _Strict(BaseModel):
@@ -92,6 +93,10 @@ class SiteData(_Strict):
     links: list[LinkData] = []
 
 
+# tag name -> colour of its dot (GitHub language colours)
+TagColors = dict[str, Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$")]]
+
+
 @dataclass(frozen=True)
 class Content:
     """Everything loaded from content/."""
@@ -102,6 +107,7 @@ class Content:
     education: list[EducationData]
     skills: list[SkillGroupData]
     research: ResearchData
+    tag_colors: TagColors
 
 
 # --- translations/<code>.json: every user-visible string ----------------------------------------

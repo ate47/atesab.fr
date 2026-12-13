@@ -1,4 +1,5 @@
 {% extends "base.html.j2" %}
+{% from "_icons.html.j2" import icon %}
 {% block content %}
 <h1>{{ tr.headline }}</h1>
 <section>
@@ -6,10 +7,10 @@
 </section>
 <section>
   <h2>{{ tr.ui.contact }}</h2>
-  <ul class="inline">
-    <li><a href="mailto:{{ data.site.email }}">{{ data.site.email }}</a></li>
+  <ul class="buttons">
+    <li><a href="mailto:{{ data.site.email }}">{{ icon("email") }}{{ data.site.email }}</a></li>
     {% for l in data.site.links %}
-    <li><a href="{{ l.url }}" rel="me noopener">{{ tr.links[l.id] }}</a></li>
+    <li><a href="{{ l.url }}" rel="me noopener">{{ icon(l.id, "external") }}{{ tr.links[l.id] }}</a></li>
     {% endfor %}
   </ul>
 </section>

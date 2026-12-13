@@ -1,5 +1,6 @@
-// Optional progressive enhancement: on a first visit, send the visitor to the language of
-// their browser if we have it. An explicit click on the language switcher is remembered.
+// Optional progressive enhancement: a first visit to a page of the default language is sent to the
+// language of the browser if we have it. A direct link to another language (e.g. /en/) is never
+// redirected, and an explicit click on the language switcher is remembered.
 (() => {
   const root = document.documentElement;
   const current = root.dataset.lang;
@@ -11,6 +12,8 @@
       try { localStorage.setItem(key, a.dataset.switch); } catch { /* storage unavailable */ }
     });
   });
+
+  if (current !== root.dataset.default) return; // direct link to another language: stay
 
   let stored = null;
   try { stored = localStorage.getItem(key); } catch { /* storage unavailable */ }

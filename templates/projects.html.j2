@@ -4,20 +4,25 @@
 {% for g in data.projects %}
 <section>
   <h2>{{ tr.project_groups[g.id] }}</h2>
+  <div class="tiles">
   {% for p in g.projects %}
   <article>
+    <img class="thumb" src="{{ project_images[p.id] }}" alt="" loading="lazy" width="640" height="360">
+    <div class="tile-body">
     <h3>{% if p.url %}<a href="{{ p.url }}" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
     <p>{{ tr.projects[p.id].description }}</p>
     {% if p.tech %}
-    <p class="tags">{% for x in p.tech %}<span>{{ x }}</span>{% endfor %}</p>
+    <p class="tags">{% for x in p.tech %}<span class="tag-{{ x | tag_slug }}">{{ x }}</span>{% endfor %}</p>
     {% endif %}
     {% if p.links %}
     <p class="doc-links">
       {% for l in p.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}
     </p>
     {% endif %}
+    </div>
   </article>
   {% endfor %}
+  </div>
 </section>
 {% endfor %}
 {% endblock %}

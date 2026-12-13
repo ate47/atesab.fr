@@ -25,6 +25,7 @@
 <section>
   <h2>{{ tr.ui.publications }}</h2>
   {% for year, papers in data.research.papers | groupby('year') | reverse %}
+  <div class="year-group">
   <h3 class="year">{{ year }}</h3>
   <ul class="papers">
     {% for p in papers %}
@@ -44,6 +45,7 @@
     </li>
     {% endfor %}
   </ul>
+  </div>
   {% endfor %}
 </section>
 {% endblock %}

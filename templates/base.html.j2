@@ -1,3 +1,4 @@
+{% from "_icons.html.j2" import icon, flag %}
 <!DOCTYPE html>
 <html lang="{{ tr.html_lang }}" data-lang="{{ lang.code }}" data-default="{{ default }}" data-langs="{{ langs | map(attribute='code') | join(',') }}">
 <head>
@@ -16,6 +17,7 @@
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tags.css">
   <script src="/lang.js" defer></script>
   {% if dev %}
   <script src="/__livereload.js" defer></script>
@@ -30,14 +32,14 @@
     </div>
     <nav class="lang" aria-label="{{ tr.ui.switch_language }}">
       {% for l in langs if l.code != lang.code %}
-      <a href="{{ l.url }}" hreflang="{{ l.html_lang }}" lang="{{ l.html_lang }}" data-switch="{{ l.code }}">{{ l.name }}</a>
+      <a href="{{ l.url }}" hreflang="{{ l.html_lang }}" lang="{{ l.html_lang }}" data-switch="{{ l.code }}">{{ flag(l.code) }}{{ l.name }}</a>
       {% endfor %}
     </nav>
   </header>
   <nav aria-label="{{ tr.ui.menu }}">
     <ul class="menu">
       {% for item in nav %}
-      <li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      <li><a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ icon(item.key) }}{{ item.label }}</a></li>
       {% endfor %}
     </ul>
   </nav>
