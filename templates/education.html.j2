@@ -13,6 +13,11 @@
       <h2>{{ t.degree }}</h2>
       <p class="org">{{ e.school }}</p>
       <p>{{ t.description | md }}</p>
+      {% if e.links %}
+      <p class="doc-links">
+        {% for l in e.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}
+      </p>
+      {% endif %}
     </div>
   </article>
   {% endfor %}

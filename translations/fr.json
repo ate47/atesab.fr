@@ -118,6 +118,11 @@
       "degree": "Master Informatique – Données et Systèmes connectés",
       "location": "Saint-Étienne",
       "description": "Machine Learning, dont Deep Learning et traitement des langages naturels avec Tensorflow, Prolog et Scikit-learn. Lecture du web sémantique avec SPARQL et connaissance de formats RDF comme Turtle ou RDF/XML. Réalisation d'un site web avec Vue.js 3 et Spring Boot avec intégration d'une API REST. Étude des méthodes d'optimisation et d'algorithmique avancées. Coordination multi-agents avec le framework JaCaMo et principes du web sémantique avec le framework Apache Jena."
+    },
+    "bachelor": {
+      "degree": "Licence Informatique",
+      "location": "Saint-Étienne",
+      "description": "Première année en MISPIC (mathématiques, informatique, ingénierie et chimie). En deuxième et troisième année : architecture des ordinateurs, compilation, programmation impérative et programmation orientée objet. Projet tutoré : jeu multijoueur « Zombies », avec un serveur en Java et une application web en JavaScript."
     }
   },
   "skills": {

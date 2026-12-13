@@ -118,6 +118,11 @@
       "degree": "MSc in Computer Science – Data and Connected Systems",
       "location": "Saint-Étienne",
       "description": "Machine learning, including deep learning and natural language processing with Tensorflow, Prolog and Scikit-learn. Reading the semantic web with SPARQL and knowledge of RDF formats such as Turtle and RDF/XML. Built a website with Vue.js 3 and Spring Boot, including a REST API. Study of optimisation methods and advanced algorithmics. Multi-agent coordination with the JaCaMo framework and semantic web principles with the Apache Jena framework."
+    },
+    "bachelor": {
+      "degree": "BSc in Computer Science",
+      "location": "Saint-Étienne",
+      "description": "First year in MISPIC (mathematics, computer science, engineering and chemistry). Second and third year courses in computer architecture, compilation, imperative programming and object-oriented programming. Tutored project: a multiplayer \"Zombies\" game, with a Java server and a JavaScript web application."
     }
   },
   "skills": {

@@ -52,6 +52,7 @@ class EducationData(_Strict):
     school: str
     start: str  # YYYY
     end: str | None = None
+    links: list[ExtraLink] = []
 
 
 class SkillGroupData(_Strict):

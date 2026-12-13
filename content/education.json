@@ -10,5 +10,11 @@
     "school": "Université Jean Monnet",
     "start": "2020",
     "end": "2022"
+  },
+  {
+    "id": "bachelor",
+    "school": "Université Jean Monnet",
+    "start": "2017",
+    "end": "2020"
   }
 ]
