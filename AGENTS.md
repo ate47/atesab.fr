@@ -110,7 +110,7 @@ The build fails on a PDF in that folder that matches no paper `id` or variant (t
 `build.yml` is the only workflow: on pull requests and pushes it runs ruff, ty and the build. The last step,
 `uv run atesab-deploy` (`src/atesab_site/deploy.py`, paramiko), only runs on a push to `main` (or a manual run
 on `main`) **and** when the three secrets below are set. It connects over SFTP (password; the server key is not pinned),
-uploads `dist/` to `~/www.new`, deletes `~/www` recursively, then renames `www.new` to `www`. The remote
+uploads `dist/` to `~/www.new`, deletes `~/www` recursively, then renames `www.new` to `www`. The job uses the `production` GitHub environment (its URL, https://atesab.fr/, is shown on the deployment). The remote
 directory is `www`, hard-coded. Anything else in `~/www` is lost on every deploy.
 
 | Secret | Value |
