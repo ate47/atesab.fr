@@ -137,6 +137,7 @@ class UiText(_Strict):
     switch_language: str
     footer: str  # must contain {link}, replaced by the link to the repository
     footer_link: str  # label of that link
+    legal: str  # title of the legal notice page, linked from the footer
 
 
 class ExperienceText(_Strict):
@@ -171,6 +172,17 @@ class ResearchText(_Strict):
     thesis_note: str  # status of the thesis document (e.g. unfinished draft)
 
 
+class LegalSection(_Strict):
+    title: str
+    paragraphs: list[str]  # support **bold** and {email}
+    links: list[ExtraLink] = []
+
+
+class LegalText(_Strict):
+    websites: str  # the websites covered by the notice
+    sections: list[LegalSection]
+
+
 class Translation(_Strict):
     lang_name: str  # shown in the language switcher, in its own language
     html_lang: str  # value of <html lang>, e.g. "fr"
@@ -187,3 +199,4 @@ class Translation(_Strict):
     education: dict[str, EducationText]
     skills: dict[str, SkillText]
     spoken_languages: list[SpokenLanguage]
+    legal: LegalText

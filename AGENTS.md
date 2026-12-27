@@ -67,9 +67,11 @@ cropped to the square `(1110, 70, 2710, 1670)` around the head and resized with 
 
 ## Pages and languages
 
-Pages: `/` (home), `/experience/`, `/research/`, `/projects/`, `/education/`, `/skills/`. The default language
+Pages: `/` (home), `/experience/`, `/research/`, `/projects/`, `/education/`, `/skills/`, `/legal/`. The default language
 (`default_language` in `content/site.json`) is served at the root, every other one under `/<code>/`.
-A page is generated, and shown in the menu, only if its content is not empty. The language switcher stays on the
+A page is generated, and shown in the menu, only if its content is not empty, except `/legal/` (the legal notice),
+which is always generated and linked from the footer. It also covers `tools.atesab.fr`, so keep its URL stable.
+Its text is `legal` in each translation file. The language switcher stays on the
 same page. `lang.js` optionally redirects first-time visitors to their browser language.
 
 **Add a language:** copy `translations/en.json` to `translations/<code>.json` and translate it.
@@ -81,7 +83,8 @@ then add its text under that `id` in **every** translation file. The build fails
 (label + url, shown as buttons) and `tech` tags. Group titles are `project_groups.<id>` and descriptions are
 `projects.<id>.description` in each translation file.
 
-In translated texts, `**word**` renders as bold; nothing else is interpreted. `ui.footer` must contain `{link}`
+In translated texts, `**word**` renders as bold; nothing else is interpreted (except `{email}` in `legal`
+paragraphs, replaced by a link to `site.email`). `ui.footer` must contain `{link}`
 (replaced by the link to `site.repo_url`, labelled `ui.footer_link`).
 
 ## Research

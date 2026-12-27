@@ -34,6 +34,8 @@ PAPER_VARIANTS = ("presentation", "poster")
 PROJECT_IMAGE_EXTENSIONS = ("webp", "png", "jpg", "jpeg", "svg")
 DEFAULT_PROJECT_IMAGE = "/images/project-default.svg"
 PAGES = ("home", "experience", "research", "projects", "education", "skills")
+# Always generated, linked from the footer instead of the menu.
+FOOTER_PAGES = ("legal",)
 
 
 class BuildError(Exception):
@@ -267,7 +269,7 @@ def build(root: Path, out: Path, *, dev: bool = False) -> list[str]:
 
     urls: list[str] = []
     for code, tr in translations.items():
-        for page in pages:
+        for page in (*pages, *FOOTER_PAGES):
             nav = [
                 NavItem(key, getattr(tr.ui, key), page_url(key, code, default), key == page)
                 for key in pages
@@ -291,6 +293,7 @@ def build(root: Path, out: Path, *, dev: bool = False) -> list[str]:
                 nav=nav,
                 page=page,
                 page_title=title,
+                legal_url=page_url("legal", code, default),
                 paper_files=paper_files,
                 project_images=project_images,
                 dev=dev,

@@ -24,7 +24,8 @@
     "poster": "Poster",
     "thesis": "Thesis",
     "publications": "Publications",
-    "footer_link": "GitHub repository"
+    "footer_link": "GitHub repository",
+    "legal": "Legal notice"
   },
   "links": {
     "github": "GitHub",
@@ -171,5 +172,46 @@
     "cod": "Call of Duty",
     "minecraft": "Minecraft",
     "misc": "Misc"
+  },
+  "legal": {
+    "websites": "Websites covered: www.atesab.fr and tools.atesab.fr",
+    "sections": [
+      {
+        "title": "Publisher",
+        "paragraphs": [
+          "Personal, non-commercial websites published by Antoine Willerval, publication director.",
+          "Contact: {email}"
+        ]
+      },
+      {
+        "title": "Hosting",
+        "paragraphs": [
+          "**www.atesab.fr**: OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Phone: 1007 (from France)",
+          "**tools.atesab.fr**: GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Phone: +1 877 448 4820"
+        ]
+      },
+      {
+        "title": "Personal data",
+        "paragraphs": [
+          "These websites use no advertising or analytics.",
+          "The hosting providers may log technical data, including IP addresses, to keep the service secure and running (legitimate interest). Retention periods are set by each provider. GitHub may process this data in the United States. Details: OVHcloud and GitHub privacy policies.",
+          "To exercise your rights (access, rectification, erasure, restriction, objection), write to the address above. You may also lodge a complaint with the CNIL (www.cnil.fr)."
+        ],
+        "links": [
+          {
+            "label": "OVHcloud privacy policy",
+            "url": "https://www.ovhcloud.com/en/terms-and-conditions/privacy-policy/"
+          },
+          {
+            "label": "GitHub privacy statement",
+            "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          },
+          {
+            "label": "CNIL",
+            "url": "https://www.cnil.fr/"
+          }
+        ]
+      }
+    ]
   }
 }

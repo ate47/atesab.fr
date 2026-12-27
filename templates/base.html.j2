@@ -49,6 +49,9 @@
   </main>
 
   {% set before, after = tr.ui.footer.split('{link}') %}
-  <footer>{{ before }}<a href="{{ data.site.repo_url }}" rel="noopener">{{ tr.ui.footer_link }}</a>{{ after }}</footer>
+  <footer>
+    {{ before }}<a href="{{ data.site.repo_url }}" rel="noopener">{{ tr.ui.footer_link }}</a>{{ after }}
+    <p><a href="{{ legal_url }}"{% if page == "legal" %} aria-current="page"{% endif %}>{{ tr.ui.legal }}</a></p>
+  </footer>
 </body>
 </html>

@@ -24,7 +24,8 @@
     "poster": "Poster",
     "thesis": "Thèse",
     "publications": "Publications",
-    "footer_link": "dépôt GitHub"
+    "footer_link": "dépôt GitHub",
+    "legal": "Mentions légales"
   },
   "links": {
     "github": "GitHub",
@@ -171,5 +172,46 @@
     "cod": "Call of Duty",
     "minecraft": "Minecraft",
     "misc": "Divers"
+  },
+  "legal": {
+    "websites": "Sites concernés : www.atesab.fr et tools.atesab.fr",
+    "sections": [
+      {
+        "title": "Éditeur",
+        "paragraphs": [
+          "Sites personnels et non commerciaux édités par Antoine Willerval, directeur de la publication.",
+          "Contact : {email}"
+        ]
+      },
+      {
+        "title": "Hébergement",
+        "paragraphs": [
+          "**www.atesab.fr** : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007 (depuis la France)",
+          "**tools.atesab.fr** : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820"
+        ]
+      },
+      {
+        "title": "Données personnelles",
+        "paragraphs": [
+          "Ces sites n'utilisent ni publicité ni outil de mesure d'audience.",
+          "Les hébergeurs peuvent enregistrer des données techniques, dont les adresses IP, pour assurer la sécurité et le fonctionnement du service (intérêt légitime). Les durées de conservation sont fixées par chaque hébergeur. GitHub peut traiter ces données aux États-Unis. Détails : politiques de confidentialité d'OVHcloud et de GitHub.",
+          "Pour exercer vos droits (accès, rectification, effacement, limitation, opposition), écrivez à l'adresse ci-dessus. Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr)."
+        ],
+        "links": [
+          {
+            "label": "Confidentialité OVHcloud",
+            "url": "https://www.ovhcloud.com/fr/terms-and-conditions/privacy-policy/"
+          },
+          {
+            "label": "Confidentialité GitHub",
+            "url": "https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement"
+          },
+          {
+            "label": "CNIL",
+            "url": "https://www.cnil.fr/"
+          }
+        ]
+      }
+    ]
   }
 }
