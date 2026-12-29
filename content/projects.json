@@ -86,7 +86,13 @@
       {
         "id": "hashindex",
         "name": "Hash Index",
-        "url": "https://github.com/ate47/hashindex"
+        "url": "https://github.com/ate47/hashindex",
+        "links": [
+          {
+            "label": "Website",
+            "url": "https://hash.atesab.fr/"
+          }
+        ]
       },
       {
         "id": "bohashtool",
